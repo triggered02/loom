@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pocket_bg">#1F1F1E</color>
+    <color name="pocket_accent">#D97757</color>
+    <style name="Theme.PocketClaude" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/pocket_bg</item>
+        <item name="android:colorAccent">@color/pocket_accent</item>
+        <item name="android:statusBarColor">@color/pocket_bg</item>
+        <item name="android:navigationBarColor">@color/pocket_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

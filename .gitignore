@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/
+server-rs/target/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.log
+.DS_Store
+android/app/src/main/assets/www/
