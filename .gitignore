@@ -1,6 +1,6 @@
 node_modules/
 dist/
-data/
+/data/
 server-rs/target/
 android/.gradle/
 android/build/
@@ -9,3 +9,7 @@ android/local.properties
 *.log
 .DS_Store
 android/app/src/main/assets/www/
+native/.gradle/
+native/build/
+native/app/build/
+native/local.properties

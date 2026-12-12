@@ -5,7 +5,7 @@ import {
   ChevronRight,
   Grid2x2,
   Layers,
-  MessageCircle,
+  Code2,
   PenLine,
   Search,
   Settings,
@@ -83,6 +83,21 @@ export function Sidebar({ variant = 'drawer' }: { variant?: 'drawer' | 'desktop'
           Connectors
           <ChevronRight size={15} style={{ marginLeft: 'auto', opacity: 0.45 }} />
         </button>
+        <button className="nav-row" onClick={() => go('/projects')}>
+          <Archive size={19} strokeWidth={1.8} />
+          Projects
+          <ChevronRight size={15} style={{ marginLeft: 'auto', opacity: 0.45 }} />
+        </button>
+        <button className="nav-row" onClick={() => go('/artifacts')}>
+          <Layers size={19} strokeWidth={1.8} />
+          Artifacts
+          <ChevronRight size={15} style={{ marginLeft: 'auto', opacity: 0.45 }} />
+        </button>
+        <button className="nav-row" onClick={() => go('/code')}>
+          <Code2 size={19} strokeWidth={1.8} />
+          Code
+          <ChevronRight size={15} style={{ marginLeft: 'auto', opacity: 0.45 }} />
+        </button>
       </div>
 
       <div className="sidebar-bottom">
@@ -114,57 +129,5 @@ export function Drawer() {
         <Sidebar />
       </div>
     </>
-  );
-}
-
-export function BottomNav() {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const { setDrawerOpen } = useApp();
-  const path = location.pathname;
-
-  const chatsActive = path === '/' || path.startsWith('/c/');
-  return (
-    <nav className="bottom-nav" aria-label="Primary">
-      <button
-        className={`nav-btn ${chatsActive ? 'active' : ''}`}
-        aria-label="Chats"
-        onClick={() => {
-          if (chatsActive) setDrawerOpen(true);
-          else navigate('/');
-        }}
-      >
-        <MessageCircle size={23} strokeWidth={1.9} />
-      </button>
-      <button
-        className={`nav-btn ${path.startsWith('/projects') ? 'active' : ''}`}
-        aria-label="Projects"
-        onClick={() => navigate('/projects')}
-      >
-        <Archive size={23} strokeWidth={1.9} />
-      </button>
-      <button
-        className={`nav-btn ${path.startsWith('/code') ? 'active' : ''}`}
-        aria-label="Code"
-        onClick={() => navigate('/code')}
-      >
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4"
-            stroke="currentColor"
-            strokeWidth="1.9"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </button>
-      <button
-        className={`nav-btn ${path.startsWith('/artifacts') ? 'active' : ''}`}
-        aria-label="Artifacts"
-        onClick={() => navigate('/artifacts')}
-      >
-        <Layers size={22} strokeWidth={1.9} />
-      </button>
-    </nav>
   );
 }

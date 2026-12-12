@@ -37,7 +37,7 @@ import {
   type Skill,
   type ThemeId,
 } from '@shared/types';
-import { api } from '@/lib/api';
+import { api, getServerUrl } from '@/lib/api';
 import { useApp, prettyModel, contextWindowFor } from '@/state/AppContext';
 
 export function SettingsPage() {
@@ -119,6 +119,7 @@ function SettingsHome() {
 
   const themeName = THEMES.find((t) => t.id === settings.theme)?.name ?? settings.theme;
   const enabledSkills = skills.filter((s) => s.enabled).length;
+  const serverAddress = getServerUrl() || window.location.origin;
 
   async function saveName() {
     await updateSettings({ userName: name.trim() });
@@ -214,7 +215,7 @@ function SettingsHome() {
             <Row
               icon={<Server size={16} />}
               title="Address"
-              value={server?.lanUrl || window.location.origin}
+              value={server?.lanUrl || serverAddress}
             />
             <Row
               icon={<KeyRound size={16} />}
@@ -274,6 +275,24 @@ function providerMark(kind: ProviderKind): string {
   if (kind === 'gemini') return 'G';
   return 'D';
 }
+
+const PROVIDER_PRESETS: Array<{
+  id: string;
+  label: string;
+  kind: ProviderKind;
+  baseUrl: string;
+  model: string;
+  note?: string;
+}> = [
+  { id: 'openai', label: 'OpenAI', kind: 'openai', baseUrl: 'https://api.openai.com/v1', model: 'gpt-4.1' },
+  { id: 'nexus', label: 'Fireworks Nexus', kind: 'openai', baseUrl: 'https://api.fireworks.ai/inference/v1', model: 'auto', note: 'Nexus Auto routes each turn. Use an fw_… key.' },
+  { id: 'openrouter', label: 'OpenRouter', kind: 'openai', baseUrl: 'https://openrouter.ai/api/v1', model: 'openai/gpt-4.1' },
+  { id: 'groq', label: 'Groq', kind: 'openai', baseUrl: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile' },
+  { id: 'deepseek', label: 'DeepSeek', kind: 'openai', baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
+  { id: 'ollama', label: 'Ollama', kind: 'openai', baseUrl: 'http://127.0.0.1:11434/v1', model: 'llama3.2' },
+  { id: 'anthropic', label: 'Anthropic', kind: 'anthropic', baseUrl: 'https://api.anthropic.com', model: 'claude-sonnet-4-5' },
+  { id: 'gemini', label: 'Gemini', kind: 'gemini', baseUrl: 'https://generativelanguage.googleapis.com', model: 'gemini-2.5-pro' },
+];
 
 function ProvidersPage() {
   const navigate = useNavigate();
@@ -536,6 +555,34 @@ function ProviderFormPage() {
               <span>{description}</span>
             </button>
           ))}
+        </div>
+
+        <div className="field">
+          <label>Quick presets</label>
+          <div className="preset-row">
+            {PROVIDER_PRESETS.map((preset) => (
+              <button
+                key={preset.id}
+                className="preset-chip"
+                onClick={() => {
+                  setKind(preset.kind);
+                  setName(preset.label);
+                  setBaseUrl(preset.baseUrl);
+                  setDefaultModel(preset.model);
+                  setModels(preset.model);
+                  setError('');
+                }}
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+          {kind === 'openai' && baseUrl.includes('fireworks.ai') && (
+            <span className="help">
+              Nexus uses the OpenAI-compatible endpoint and the model ID <code>auto</code>. Paste your
+              Fireworks <code>fw_…</code> key below.
+            </span>
+          )}
         </div>
 
         <div className="field">
@@ -1250,6 +1297,7 @@ function MemoryPage() {
 function DataPage() {
   const { server, refresh, showToast, conversations } = useApp();
   const [confirmReset, setConfirmReset] = useState(false);
+  const serverAddress = getServerUrl() || window.location.origin;
 
   async function exportData() {
     try {
@@ -1324,7 +1372,7 @@ function DataPage() {
           <h2>Server</h2>
           <div className="settings-card">
             <Row icon={<Server size={16} />} title="Version" value={server?.version ?? '0.1.0'} />
-            <Row icon={<Wifi size={16} />} title="LAN address" value={server?.lanUrl ?? 'Loopback only'} />
+            <Row icon={<Wifi size={16} />} title="Server address" value={server?.lanUrl || serverAddress} />
             <Row
               icon={<Shield size={16} />}
               title="Authentication"

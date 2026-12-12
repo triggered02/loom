@@ -1,8 +1,8 @@
-import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Loader2 } from 'lucide-react';
 import { AppProvider, useApp } from '@/state/AppContext';
-import { Sidebar, Drawer, BottomNav } from '@/components/Sidebar';
+import { Sidebar, Drawer } from '@/components/Sidebar';
 import { ConnectScreen } from '@/components/ConnectScreen';
 import { ChatPage } from '@/pages/ChatPage';
 import { SettingsPage } from '@/pages/SettingsPage';
@@ -21,7 +21,6 @@ function HomeRoute() {
 
 function Shell() {
   const { boot, loading, error, toast } = useApp();
-  const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -54,8 +53,6 @@ function Shell() {
     return <ConnectScreen />;
   }
 
-  const hideNav = location.pathname.startsWith('/settings') || location.pathname.startsWith('/search');
-
   return (
     <div className="app-shell">
       <div className="sidebar-desktop">
@@ -74,7 +71,6 @@ function Shell() {
         </Routes>
       </div>
       <Drawer />
-      {!hideNav && <BottomNav />}
       {toast && <div className={`toast ${toast.kind}`}>{toast.message}</div>}
     </div>
   );

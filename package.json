@@ -1,6 +1,6 @@
 {
   "name": "pocket-claude",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "An Android-first Claude-style AI client with pluggable providers, context compaction and auto-invoked skills.",
@@ -13,9 +13,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "android:sync": "rm -rf android/app/src/main/assets/www && mkdir -p android/app/src/main/assets/www && cp -R dist/. android/app/src/main/assets/www/",
-    "android:build": "npm run build && npm run android:sync && cd android && ./gradlew assembleDebug --no-daemon",
-    "android:install": "adb install -r android/app/build/outputs/apk/debug/app-debug.apk",
+    "android:build": "cd native && ./gradlew :app:assembleDebug",
+    "android:install": "adb install -r native/app/build/outputs/apk/debug/app-debug.apk",
     "screenshots": "node scripts/screenshots.mjs",
     "server:build": "cargo build --release --manifest-path server-rs/Cargo.toml"
   },

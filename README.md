@@ -1,26 +1,26 @@
 # Pocket Claude
 
-**Claude’s mobile interface. Your models, your keys, your machine.**
+**A native Android client for Claude-style chat. Your models, your keys, your machine.**
 
-An Android-first AI client that looks and feels like the Claude Android app, but is a shell around **any** provider. The agent core is native Rust; the UI is React. Chats, context, skills, themes, artifacts and provider keys all live on your own server.
+A native Android app that looks and feels like Claude, but is a shell around **any** provider. The UI is Kotlin + Jetpack Compose — no WebView. The agent core is native Rust. Chats, context, skills, themes, artifacts and provider keys live on your own server.
 
 <p align="center">
-  <img src="docs/screenshots/chat.png" width="31%" alt="Chat" />
-  <img src="docs/screenshots/drawer.png" width="31%" alt="Recents drawer" />
-  <img src="docs/screenshots/settings.png" width="31%" alt="Settings" />
+  <img src="docs/screenshots/native-chat.png" width="31%" alt="Native chat" />
+  <img src="docs/screenshots/native-drawer.png" width="31%" alt="Native recents drawer" />
+  <img src="docs/screenshots/native-provider.png" width="31%" alt="Native provider setup" />
 </p>
 
 ## What it does
 
-- **Pixel-close Claude Android UI** — drawer with recents, serif wordmark, warm graphite palette, thinking rows, skill chips, floating composer, bottom nav, sheets, and motion.
+- **Native Kotlin/Compose UI** — drawer with recents, serif wordmark, warm graphite palette, thinking rows, skill chips, floating composer, sheets, and motion. No WebView.
 - **Any provider** — OpenAI-compatible (OpenAI, OpenRouter, Groq, DeepSeek, Together, vLLM, LM Studio, Ollama), Anthropic Messages, and Google Gemini. Keys stay server-side.
 - **Real streaming** — SSE from the Rust core to the UI, with stop, regenerate, token usage, and per-message errors.
 - **Context that survives** — token-budgeted windows, automatic summarization or oldest-turn trimming, manual compaction, and a context meter.
-- **Auto-invoked skills** — the model sees a skill catalog and calls `use_skill` itself. Ships with Chemistry, Math, Physics, Coding, Writing and Research; add your own in Settings.
+- **Auto-invoked skills** — the model sees a skill catalog and calls `use_skill` itself. Ships with Chemistry, Math, Physics, Coding, Writing, Research, plus adaptive **JEE Physics / Math / Chemistry** skills; add your own in Settings.
 - **Tools** — calculator, web search, URL reader, memory, current time, and live artifacts.
 - **Skins** — Claude Dark, Claude Light, True Black, Midnight, Sepia, Rosewood, plus eight accents, text size, density and bubble style.
 - **Artifacts** — HTML/code created by the agent, rendered in a sandboxed viewer, downloadable.
-- **Android APK** — bundled WebView shell with `WebViewAssetLoader`, file picker, back handling, and a native dark theme.
+- **Android APK** — native Compose app with file picker, back handling, jump-to-latest, and a native dark theme.
 - **Local-first** — one Rust binary, a JSON store, AES-256-GCM-encrypted keys, loopback trust, and pairing for Wi-Fi.
 
 ## Stack
@@ -28,12 +28,13 @@ An Android-first AI client that looks and feels like the Claude Android app, but
 | Layer | Choice | Why |
 |---|---|---|
 | Agent core | **Rust**, Axum, Tokio, reqwest | Fast SSE, low memory, one static binary |
-| UI | React 19 + Vite + TypeScript | Exact mobile layout and fast iteration |
+| Android UI | Kotlin + Jetpack Compose | Native rendering, real motion, no WebView |
+| Web preview | React 19 + Vite | Optional browser preview of the same API |
 | Markdown | react-markdown + remark-gfm + remark-math + KaTeX | Chemistry/math answers render properly |
 | Storage | JSON on disk | Zero-dependency backup, easy to inspect |
-| Android | Java WebView shell + WebViewAssetLoader | Small APK, no Capacitor/RN runtime |
+| Markdown | Markwon | Native assistant message rendering |
 
-The old Node server was a prototype; the shipped backend is `server-rs/`.
+The shipped Android app is `native/`. The React app in `src/` is an optional browser preview; the old WebView shell has been removed.
 
 ## Motion
 
@@ -113,17 +114,17 @@ Built-in tools:
 
 ## Android
 
-The APK is built at:
+The native APK is built at:
 
 ```text
-android/app/build/outputs/apk/debug/app-debug.apk
+native/app/build/outputs/apk/debug/app-debug.apk
 ```
 
 ### USB (recommended)
 
 ```bash
 adb reverse tcp:8787 tcp:8787
-adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+adb install -r native/app/build/outputs/apk/debug/app-debug.apk
 ```
 
 Launch **Claude**. It defaults to `http://127.0.0.1:8787`, which the reverse tunnel maps to your machine. No token is needed because the request arrives over loopback.
@@ -136,13 +137,14 @@ HOST=0.0.0.0 npm start
 
 The terminal prints a **pair code**. In the app's connect screen, enter the LAN URL (`http://192.168.x.x:8787`) and the 6-digit code. The server returns a token; the app stores it.
 
-### Rebuild the APK
+### Build the native app
 
 ```bash
-npm run android:build
+cd native
+./gradlew :app:assembleDebug
 ```
 
-The build copies `dist/` into `android/app/src/main/assets/www`, then runs Gradle. The WebView loads assets through `WebViewAssetLoader` at `http://appassets.androidplatform.net`, so ES modules and fonts work, while API calls go to the Rust server.
+Kotlin 2.1, Compose BOM, minSdk 26, targetSdk 36. No WebView and no bundled web assets.
 
 ## Security model
 
@@ -183,7 +185,7 @@ server-rs/        Rust Axum core (providers, agent, context, tools, store)
 src/              React UI
 shared/types.ts   API contract shared by UI and docs
 skills/           built-in skill Markdown
-android/          Java WebView shell + Gradle project
+native/           Kotlin + Jetpack Compose Android app
 scripts/          mock provider, screenshot reel
 docs/             screenshots / demo video
 ```
