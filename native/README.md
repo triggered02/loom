@@ -1,6 +1,6 @@
-# Pocket Claude — native Android client
+# Loom — native Android client
 
-A native Kotlin / Jetpack Compose client for the existing Pocket Claude Rust server.
+A native Kotlin / Jetpack Compose client for the existing Loom Rust server.
 No WebView, no embedded web assets. It speaks the Axum HTTP + SSE API directly.
 
 ```
@@ -38,9 +38,9 @@ Loopback requests are trusted by the server and do not need a token.
 
 ```
 app/src/main/java/app/pocketclaude/
-  MainActivity.kt / PocketClaudeApplication.kt
+  MainActivity.kt / PocketLoomApplication.kt
   data/        Models.kt, ApiClient.kt (OkHttp + org.json + SSE), SseEvent.kt, Prefs.kt
-  ui/          AppViewModel.kt, UiState.kt, PocketClaudeApp.kt (navigation/shell)
+  ui/          AppViewModel.kt, UiState.kt, PocketLoomApp.kt (navigation/shell)
   ui/theme/    six skins, accent override, Instrument Serif + Inter typography
   ui/components/ Drawer, Composer, MessageView, Markwon renderer, ModelSheet, common UI
   ui/screens/  Connect, Chat, Settings hub, Providers/form, Appearance, Skills,

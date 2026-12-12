@@ -283,7 +283,7 @@ The negative sign means velocity decreases as you move outward (toward the wall)
             vec![
                 user("hey", &ago(1, 5)),
                 assistant(
-                    "Hey. I'm Claude — your models, your rules.\n\nI can reason through a problem, load a skill when it helps, run calculations, search the web, remember a fact, or build an artifact. What are we working on?",
+                    "Hey. I'm your local demo model — your models, your rules.\n\nI can reason through a problem, load a skill when it helps, run calculations, search the web, remember a fact, or build an artifact. What are we working on?",
                     &ago(1, 4),
                     None,
                     None,

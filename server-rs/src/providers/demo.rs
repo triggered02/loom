@@ -299,7 +299,7 @@ fn artifact_html(title: &str, prompt: &str) -> String {
 </head>
 <body>
 <main>
-  <span class="pill">Pocket Claude artifact</span>
+  <span class="pill">Loom artifact</span>
   <h1>{title}</h1>
   <p>{prompt}</p>
   <button onclick="document.getElementById('out').textContent = 'It works. This is a live sandboxed artifact.'">Try it</button>

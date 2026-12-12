@@ -50,7 +50,7 @@ export function Sidebar({ variant = 'drawer' }: { variant?: 'drawer' | 'desktop'
 
   return (
     <aside className={`sidebar ${variant === 'desktop' ? 'sidebar--desktop' : 'sidebar--drawer'}`}>
-      <div className="wordmark">Claude</div>
+      <div className="wordmark">Loom</div>
 
       <div className="sidebar-label">Recents</div>
       <div className="recents">

@@ -1,6 +1,6 @@
 {
-  "name": "pocket-claude",
-  "version": "0.2.0",
+  "name": "loom",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "An Android-first Claude-style AI client with pluggable providers, context compaction and auto-invoked skills.",
@@ -47,10 +47,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/triggered02/pocket-claude.git"
+    "url": "git+https://github.com/triggered02/loom.git"
   },
   "bugs": {
-    "url": "https://github.com/triggered02/pocket-claude/issues"
+    "url": "https://github.com/triggered02/loom/issues"
   },
-  "homepage": "https://github.com/triggered02/pocket-claude#readme"
+  "homepage": "https://github.com/triggered02/loom#readme"
 }

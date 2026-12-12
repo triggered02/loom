@@ -183,7 +183,7 @@ function SettingsHome() {
             <Row
               icon={<Database size={16} />}
               title="Memory"
-              subtitle="Durable facts Claude can recall"
+              subtitle="Durable facts the model can recall"
               value={`${memories.length}`}
               onClick={() => navigate('/settings/memory')}
             />
@@ -201,7 +201,7 @@ function SettingsHome() {
             />
             <Row
               icon={<BookOpen size={16} />}
-              title="About Pocket Claude"
+              title="About Loom"
               subtitle={`v${server?.version ?? '0.1.0'} · native Rust core`}
               onClick={() => navigate('/settings/about')}
             />
@@ -247,7 +247,7 @@ function SettingsHome() {
                   className="input"
                   value={name}
                   onChange={(event) => setName(event.target.value)}
-                  placeholder="What should Claude call you?"
+                  placeholder="What should Loom call you?"
                   autoFocus
                 />
               </div>
@@ -668,7 +668,7 @@ function ProviderFormPage() {
                   className="textarea mono"
                   value={headers}
                   onChange={(event) => setHeaders(event.target.value)}
-                  placeholder={'{\n  "HTTP-Referer": "https://your.app",\n  "X-Title": "Pocket Claude"\n}'}
+                  placeholder={'{\n  "HTTP-Referer": "https://your.app",\n  "X-Title": "Loom"\n}'}
                 />
               </div>
             </details>
@@ -1404,14 +1404,14 @@ function AboutPage() {
       <Top title="About" />
       <div className="settings-content">
         <div style={{ textAlign: 'center', padding: '26px 0 30px' }}>
-          <div style={{ fontFamily: 'var(--font-serif)', fontSize: 52, letterSpacing: '-0.03em' }}>Claude</div>
+          <div style={{ fontFamily: 'var(--font-serif)', fontSize: 52, letterSpacing: '-0.03em' }}>Loom</div>
           <div className="muted small-text" style={{ marginTop: 4 }}>
-            Pocket edition · v{server?.version ?? '0.1.0'}
+            Loom edition · v{server?.version ?? '0.1.0'}
           </div>
         </div>
         <div className="settings-card">
           <Row icon={<Cpu size={16} />} title="Native core" subtitle="Rust · Axum · Tokio · streaming SSE" value="Fast" />
-          <Row icon={<Globe2 size={16} />} title="Interface" subtitle="React · Vite · Claude mobile design language" value="Yours" />
+          <Row icon={<Globe2 size={16} />} title="Interface" subtitle="React · Vite · warm typographic design language" value="Yours" />
           <Row icon={<Shield size={16} />} title="Keys" subtitle="AES-256-GCM at rest, server-side only" value="Private" />
           <Row icon={<Sparkles size={16} />} title="Agent" subtitle="Skills, tools, context compaction, artifacts" value="Auto" />
         </div>

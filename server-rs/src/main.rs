@@ -54,7 +54,7 @@ async fn main() {
         .unwrap_or_else(|e| panic!("Could not bind {addr}: {e}"));
 
     println!();
-    println!("  Pocket Claude  ·  native Rust core v{}", cfg.version);
+    println!("  Loom  ·  native Rust core v{}", cfg.version);
     println!("  ─────────────────────────────────────────────");
     println!("  Local     {}", cfg.local_url());
     if let Some(lan) = cfg.lan_url() {

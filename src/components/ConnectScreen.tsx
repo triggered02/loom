@@ -44,8 +44,8 @@ export function ConnectScreen() {
   return (
     <div className="connect-screen">
       <div className="connect-card">
-        <div className="wordmark">Claude</div>
-        <h1>Connect to your Pocket server</h1>
+        <div className="wordmark">Loom</div>
+        <h1>Connect to your Loom server</h1>
         <p>
           The UI is yours. The models, keys, context and skills live on your own machine. Start the Rust
           server, then pair this device once.

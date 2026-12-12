@@ -334,7 +334,7 @@ async fn web_search(client: &reqwest::Client, query: &str) -> Result<SearchResul
     let url = format!("https://html.duckduckgo.com/html/?q={encoded}");
     let response = client
         .get(url)
-        .header("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 PocketClaude/0.1")
+        .header("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Loom/0.3")
         .timeout(Duration::from_secs(20))
         .send()
         .await
@@ -391,7 +391,7 @@ async fn wikipedia_search(client: &reqwest::Client, query: &str) -> Result<Searc
     );
     let response = client
         .get(url)
-        .header("User-Agent", "PocketClaude/0.1")
+        .header("User-Agent", "Loom/0.3")
         .timeout(Duration::from_secs(15))
         .send()
         .await
@@ -461,7 +461,7 @@ async fn fetch_url(client: &reqwest::Client, raw: &str) -> Result<String, String
     }
     let response = client
         .get(url)
-        .header("User-Agent", "Mozilla/5.0 PocketClaude/0.1")
+        .header("User-Agent", "Mozilla/5.0 Loom/0.3")
         .timeout(Duration::from_secs(25))
         .send()
         .await

@@ -52,7 +52,8 @@ pub fn build_context(
 ) -> ContextBundle {
     let mut system = String::new();
     system.push_str(
-        "You are Claude, a thoughtful AI assistant inside Pocket Claude, a private mobile client.\n\
+        "You are an AI assistant running in Loom, a private client.\n\
+         Your identity comes from the model weights actually serving this conversation. Do not claim to be Claude, Anthropic, OpenAI, or any other model or vendor unless that is the model configured here. If asked who you are, answer honestly from the configured model; never invent a different identity.\n\
          Be warm, direct, and precise. Prefer short paragraphs over walls of text.\n\
          Use Markdown. Use LaTeX for math: inline `$...$`, display `$$...$$`.\n\
          When a tool would make the answer more accurate, call it instead of guessing.\n\
@@ -60,8 +61,9 @@ pub fn build_context(
          Never invent constants, sources, URLs, or API results. After a tool result, incorporate it and finish the answer.\n",
     );
     system.push_str(&format!(
-        "\nCurrent date: {}\n",
-        now_iso().chars().take(10).collect::<String>()
+        "\nCurrent date: {}\nConfigured model: {}\n",
+        now_iso().chars().take(10).collect::<String>(),
+        conversation.model
     ));
     if !settings.user_name.trim().is_empty() {
         system.push_str(&format!("The user's name is {}.\n", settings.user_name.trim()));

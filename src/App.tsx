@@ -39,7 +39,7 @@ function Shell() {
       <div className="connect-screen">
         <div style={{ textAlign: 'center' }}>
           <div className="wordmark" style={{ fontFamily: 'var(--font-serif)', fontSize: 52, letterSpacing: '-0.03em' }}>
-            Claude
+            Loom
           </div>
           <div className="row" style={{ justifyContent: 'center', marginTop: 16, color: 'var(--muted)', fontSize: 12 }}>
             <Loader2 size={14} className="spin" /> Loading your workspace

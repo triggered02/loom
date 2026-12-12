@@ -551,7 +551,7 @@ export function ChatPage() {
   const messages = conversation?.messages ?? [];
   const showLive = streaming || Boolean(live.content || live.thinking || live.steps.length || live.error);
   const lastAssistantId = [...messages].reverse().find((m) => m.role === 'assistant')?.id;
-  const title = conversation?.title || 'Claude';
+  const title = conversation?.title || 'Loom';
   const modelLabel = conversation ? prettyModel(conversation.model) : '';
   const subtitle = conversation
     ? providerName && providerName !== modelLabel
@@ -652,7 +652,7 @@ export function ChatPage() {
           {showLive &&
             (streaming && !live.content && !live.thinking && live.steps.length === 0 && !live.error ? (
               <div className="msg-assistant">
-                <div className="typing-dots" aria-label="Claude is thinking">
+                <div className="typing-dots" aria-label="Loom is thinking">
                   <span />
                   <span />
                   <span />
@@ -690,7 +690,7 @@ export function ChatPage() {
             setStreaming(false);
           }}
           onOpenModel={() => setModelOpen(true)}
-          placeholder={conversation ? 'Ask Claude' : 'Ask Claude anything'}
+          placeholder={conversation ? 'Ask Loom' : 'Ask anything'}
         />
       </div>
 
@@ -846,7 +846,7 @@ function EmptyState({ userName, onPick }: { userName: string; onPick: (text: str
         What should we <em>figure out?</em>
       </h1>
       <p>
-        Ask anything. Claude can load a skill, run a calculation, search the web, remember a fact, or build
+        Ask anything. Loom can load a skill, run a calculation, search the web, remember a fact, or build
         an artifact — without leaving the chat.
       </p>
       <div className="suggestion-grid">

@@ -5,15 +5,15 @@ plugins {
 }
 
 android {
-    namespace = "app.pocketclaude"
+    namespace = "app.loom"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.pocketclaude"
+        applicationId = "app.loom"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.2.0-native"
+        versionCode = 4
+        versionName = "0.3.0"
 
         vectorDrawables {
             useSupportLibrary = true

@@ -35,7 +35,7 @@ export function isNativeShell(): boolean {
   return (
     location.protocol === 'file:' ||
     location.hostname === 'appassets.androidplatform.net' ||
-    navigator.userAgent.includes('PocketClaude')
+    navigator.userAgent.includes('Loom/')
   );
 }
 
@@ -99,7 +99,7 @@ class ApiClient {
     } catch {
       throw new ApiError(
         this.base
-          ? `Can't reach ${this.base}. Is the Pocket server running?`
+          ? `Can't reach ${this.base}. Is the Loom server running?`
           : "Can't reach the server. Is it running?",
         0,
       );

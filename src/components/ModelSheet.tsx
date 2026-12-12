@@ -95,7 +95,7 @@ export function ModelSheet({ open, onClose, onSelect, currentProviderId, current
             <div className="demo-note" style={{ margin: '16px 2px 0' }}>
               <Sparkles size={15} />
               <div>
-                Auto-skills are on. Claude can load Chemistry, Math, Physics, Coding, Writing or Research
+                Auto-skills are on. Loom can load Chemistry, Math, Physics, Coding, Writing or Research
                 when the task calls for it.
               </div>
             </div>

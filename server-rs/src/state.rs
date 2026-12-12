@@ -23,7 +23,7 @@ impl AppState {
         let client = reqwest::Client::builder()
             .timeout(std::time::Duration::from_secs(300))
             .connect_timeout(std::time::Duration::from_secs(20))
-            .user_agent("PocketClaude/0.1")
+            .user_agent("Loom/0.3")
             .build()
             .unwrap_or_default();
         Self {

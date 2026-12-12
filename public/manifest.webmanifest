@@ -1,7 +1,7 @@
 {
-  "name": "Claude",
-  "short_name": "Claude",
-  "description": "A private, provider-agnostic Claude-style client with skills, context compaction and skins.",
+  "name": "Loom",
+  "short_name": "Loom",
+  "description": "A private, provider-agnostic provider-agnostic client with skills, context compaction and skins.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

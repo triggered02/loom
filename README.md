@@ -1,8 +1,8 @@
-# Pocket Claude
+# Loom
 
-**A native Android client for Claude-style chat. Your models, your keys, your machine.**
+**A native Android client. Your models, your keys, your machine. Your models, your keys, your machine.**
 
-A native Android app that looks and feels like Claude, but is a shell around **any** provider. The UI is Kotlin + Jetpack Compose — no WebView. The agent core is native Rust. Chats, context, skills, themes, artifacts and provider keys live on your own server.
+A native Android app that gives you a warm, typographic chat shell around **any** provider. The UI is Kotlin + Jetpack Compose — no WebView. The agent core is native Rust. Chats, context, skills, themes, artifacts and provider keys live on your own server.
 
 <p align="center">
   <img src="docs/screenshots/native-chat.png" width="31%" alt="Native chat" />
@@ -18,7 +18,7 @@ A native Android app that looks and feels like Claude, but is a shell around **a
 - **Context that survives** — token-budgeted windows, automatic summarization or oldest-turn trimming, manual compaction, and a context meter.
 - **Auto-invoked skills** — the model sees a skill catalog and calls `use_skill` itself. Ships with Chemistry, Math, Physics, Coding, Writing, Research, plus adaptive **JEE Physics / Math / Chemistry** skills; add your own in Settings.
 - **Tools** — calculator, web search, URL reader, memory, current time, and live artifacts.
-- **Skins** — Claude Dark, Claude Light, True Black, Midnight, Sepia, Rosewood, plus eight accents, text size, density and bubble style.
+- **Skins** — Graphite, Paper, True Black, Midnight, Sepia, Rosewood, plus eight accents, text size, density and bubble style.
 - **Artifacts** — HTML/code created by the agent, rendered in a sandboxed viewer, downloadable.
 - **Android APK** — native Compose app with file picker, back handling, jump-to-latest, and a native dark theme.
 - **Local-first** — one Rust binary, a JSON store, AES-256-GCM-encrypted keys, loopback trust, and pairing for Wi-Fi.
@@ -127,7 +127,7 @@ adb reverse tcp:8787 tcp:8787
 adb install -r native/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Launch **Claude**. It defaults to `http://127.0.0.1:8787`, which the reverse tunnel maps to your machine. No token is needed because the request arrives over loopback.
+Launch **Loom**. It defaults to `http://127.0.0.1:8787`, which the reverse tunnel maps to your machine. No token is needed because the request arrives over loopback.
 
 ### Wi-Fi
 
@@ -196,4 +196,4 @@ docs/             screenshots / demo video
 - No PDF/OCR ingestion yet (images and text/Markdown/JSON/CSV work).
 - Web search depends on DuckDuckGo/Wikipedia availability.
 - The APK is debug-signed. For distribution, create a release keystore and sign it.
-- This is a personal, unaffiliated clone. “Claude” is a trademark of Anthropic; the UI is an homage, not an official client.
+- The app is unaffiliated with any model vendor. The interface is a design language, not a model.

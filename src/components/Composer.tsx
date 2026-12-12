@@ -29,7 +29,7 @@ export function Composer({
   streaming,
   onStop,
   disabled,
-  placeholder = 'Ask Claude',
+  placeholder = 'Ask Loom',
   onOpenModel,
 }: ComposerProps) {
   const { settings, activeModelLabel, showToast } = useApp();

@@ -1,12 +1,12 @@
 [package]
-name = "pocket-claude-server"
-version = "0.1.1"
+name = "loom-server"
+version = "0.3.0"
 edition = "2024"
 description = "Native Rust agent core for Pocket Claude"
 license = "MIT"
 
 [[bin]]
-name = "pocket-claude-server"
+name = "loom-server"
 path = "src/main.rs"
 
 [dependencies]
