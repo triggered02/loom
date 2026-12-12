@@ -6,6 +6,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -44,6 +46,7 @@ import app.loom.ui.screens.SearchScreen
 import app.loom.ui.screens.SettingsHubScreen
 import app.loom.ui.screens.SkillsScreen
 import app.loom.ui.theme.InstrumentSerif
+import app.loom.R
 import app.loom.ui.theme.LocalLoomPalette
 import app.loom.ui.theme.LoomTheme
 import kotlinx.coroutines.delay
@@ -93,6 +96,14 @@ private fun SplashScreen() {
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Image(
+                painter = painterResource(R.drawable.loom_logo),
+                contentDescription = "Loom",
+                modifier = Modifier
+                    .size(92.dp)
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(26.dp)),
+            )
+            Spacer(Modifier.height(18.dp))
             Text(
                 "Loom",
                 color = palette.text.copy(alpha = if (visible) 1f else 0.6f),

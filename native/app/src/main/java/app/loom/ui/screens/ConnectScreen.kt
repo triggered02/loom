@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -48,6 +50,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.loom.data.Prefs
+import app.loom.R
 import app.loom.ui.theme.InstrumentSerif
 import app.loom.ui.theme.Inter
 import app.loom.ui.theme.LocalLoomPalette
@@ -113,6 +116,14 @@ fun ConnectScreen(
                 enter = fadeIn(tween(420)) + slideInVertically(tween(480)) { it / 6 },
             ) {
                 Column {
+                    Image(
+                        painter = painterResource(R.drawable.loom_logo),
+                        contentDescription = "Loom",
+                        modifier = Modifier
+                            .size(64.dp)
+                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(18.dp)),
+                    )
+                    Spacer(Modifier.height(16.dp))
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(
                             "Loom",
